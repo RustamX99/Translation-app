@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Translation App by Veizxz</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen ">
+    
+    <header class="bg-white shadow-sm border-b">
+        <div class="max-w-6xl mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <i class="fas fa-language text-2xl text-indigo-600"></i>
+                    <h1 class="text-2xl font-bold text-gray-800">TranslateHub</h1>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button class="p-2 rounded-lg hover:bg-gray-100 transition-colors">
+                        <i class="fas fa-history text-gray-600"></i>
+                    </button>
+                    <button class="p-2 rounded-lg hover:bg-gray-100 transition-colors">
+                        <i class="fas fa-cog text-gray-600"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    
+    <main class="max-w-6xl mx-auto px-4 py-8">
+        
+        <div class="bg-white rounded-xl shadow-lg p-6 mb-6">
+            <div class="flex items-center justify-between flex-wrap gap-4">
+                <div class="flex items-center space-x-4">
+                    <div class="relative">
+                        <select id="select" class="appearance-none bg-gray-50 border border-gray-300 rounded-lg px-4 py-2 pr-8 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            <option value="uz">Uzbek</option>
+
+                            <!-- <option value="en">English</option>
+                    
+                            <option value="fr">French</option>
+                            <option value="de">German</option>
+                            <option value="ja">Japanese</option>
+                            <option value="zh-Hans">Chinese</option> -->
+                        </select>
+                        <i class="fas fa-chevron-down absolute right-2 top-3 text-gray-400 pointer-events-none"></i>
+                    </div>
+                    
+                    <button class="p-2 rounded-full hover:bg-gray-100 transition-colors">
+                        <i class="fas fa-exchange-alt text-gray-600"></i>
+                    </button>
+                    
+                    <div class="relative">
+                        <select id="to" class="appearance-none bg-gray-50 border border-gray-300 rounded-lg px-4 py-2 pr-8 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            <option value="uz">Uzbek</option>
+
+                            <!-- <option value="en">English</option>
+                            <option value="es">Spanish</option>
+                            <option value="fr">French</option>
+                            <option value="de">German</option>
+                            <option value="ja">Japanese</option>
+                            <option value="zh-Hans">Chinese</option> -->
+                        </select>
+                        <i class="fas fa-chevron-down absolute right-2 top-3 text-gray-400 pointer-events-none"></i>
+                    </div>
+                </div>
+                
+                <div class="flex items-center space-x-2">
+                    <button class="px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors">
+                        <i class="fas fa-microphone mr-2"></i>Voice
+                    </button>
+                    <button class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-colors">
+                        <i class="fas fa-camera mr-2"></i>Camera
+                    </button>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            
+            <div class="bg-white rounded-xl shadow-lg">
+                <div class="border-b px-6 py-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-semibold text-gray-700">English</h3>
+                        <div class="flex items-center space-x-2">
+                            <button id="speak1" class="text-gray-400 hover:text-gray-600">
+                                <i class="fas fa-volume-up"></i>
+                            </button>
+                            <button class="text-gray-400 hover:text-gray-600">
+                                <i class="fas fa-copy"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <textarea id="textarea-field"  
+                        class="w-full h-48 resize-none border-0 outline-none focus:ring-0  text-lg placeholder-gray-400"
+                        placeholder="Enter text to translate..."
+                    ></textarea>
+                    <div class=" flex items-center justify-between mt-4">
+                        <span class="text-sm text-gray-500">0/5000</span>
+                        <button class="text-gray-400 hover:text-gray-600">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            
+            <div class="bg-white rounded-xl shadow-lg">
+                <div class="border-b px-6 py-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-semibold text-gray-700">Uzbek</h3>
+                        <div class="flex items-center space-x-2">
+                            <button id="speak2" class="text-gray-400 hover:text-gray-600">
+                                <i class="fas fa-volume-up"></i>
+                            </button>
+                            <button class="text-gray-400 hover:text-gray-600">
+                                <i class="fas fa-copy"></i>
+                            </button>
+                            <button class="text-gray-400 hover:text-gray-600">
+                                <i class="fas fa-star"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <div class="h-48">
+                        <p id="translated-phrase" class="text-lg text-gray-800"></p>
+                    </div>
+                    <div class="flex items-center justify-between mt-4">
+                        <span class="text-sm text-gray-500">Translated</span>
+                        <button class="text-indigo-600 hover:text-indigo-700">
+                            <i class="fas fa-share-alt"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="flex justify-center mt-6">
+            <button id="translate-button" class="px-8 py-3 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors font-semibold">
+                <i class="fas fa-language mr-2"></i>Translate
+            </button>
+        </div>
+
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
+            <div class="bg-white rounded-xl shadow-lg p-6 text-center">
+                <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                    <i class="fas fa-bolt text-blue-600 text-xl"></i>
+                </div>
+                <h4 class="font-semibold text-gray-800 mb-2">Fast Translation</h4>
+                <p class="text-sm text-gray-600">Get instant translations with high accuracy</p>
+            </div>
+            
+            <div class="bg-white rounded-xl shadow-lg p-6 text-center">
+                <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                    <i class="fas fa-globe text-green-600 text-xl"></i>
+                </div>
+                <h4 class="font-semibold text-gray-800 mb-2">100+ Languages</h4>
+                <p class="text-sm text-gray-600">Support for languages from around the world</p>
+            </div>
+            
+            <div class="bg-white rounded-xl shadow-lg p-6 text-center">
+                <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                    <i class="fas fa-shield-alt text-purple-600 text-xl"></i>
+                </div>
+                <h4 class="font-semibold text-gray-800 mb-2">Secure & Private</h4>
+                <p class="text-sm text-gray-600">Your translations are encrypted and private</p>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
